@@ -24,6 +24,30 @@
           "value": "本题考察固定边数扭转刚度猜想的一个情形。在这个五边形族中，五条边长度相同，内角可以变化。"
         }
       },
+      "review": {
+        "boundary_cases": "Consecutive collinear vertices and crossing edges are excluded. Reflex angles are compatible with the simple curve and ties in the objective are allowed by the weak inequality.",
+        "correspondence": {
+          "conclusion": "One admissible regular pentagon attains a value at least as large as the torsional rigidity of every admissible competitor.",
+          "correspondence": "The positive radius realizes the stated regular polygon. Cyclic segments, incidence and disjointness describe the five-edge curve, and integrability and complex differentiability recover the functions in the source formula.",
+          "definitions": "The complex polygon interiors have the simple polygonal frontier required for Jordan domains. The objective is the Bergman-space formula for torsional rigidity given by the second numbered equation on page one.",
+          "hypotheses": "The two domains have area one. Competitors have five equal Euclidean edge lengths and a simple closed polygonal frontier. The reference is regular.",
+          "reviewer": "site-review-_3kvm1VinvsEXlGiFf1f6BMOc6R9IxlKlXHElwO6wPA",
+          "scope": "The source quantifies over the equilateral pentagon case of Pólya’s conjecture and includes both convex and nonconvex shapes. The separate finite-degree estimates and the broader fixed-side-count conjecture have their own scopes.",
+          "source_statement": "Page three specifies all equilateral pentagons of unit area and the end of Section Three on page thirteen conjectures that the regular pentagon is the maximizer."
+        },
+        "dependencies": "The correspondence uses Jordan separation, the planar area on the complex numbers, the preprint’s translation and rotation invariances, and the Bergman-space identity that it cites from Fleeman and Lundberg.",
+        "domains": "Each polygon is the bounded open interior of a simple five-edge Jordan curve in the complex plane. The approximation functions are square-integrable holomorphic functions on that interior.",
+        "evidence": {
+          "audit_sha256": "adb9da1a1446cd7eb28b40faf8cd352a053b6d47973f8893fa5a6ca568de4792",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94a0766ec6d95b2baa4580a3c47e68d4eda2db747b09a6293ff418f188aec1c8"
+        },
+        "nonvacuity": "A centered regular pentagon of positive radius has positive area and can be dilated to area one. The approximation class contains the zero function and its squared errors are bounded below by zero.",
+        "preparer": "site-publication-a3b748448147311d27bee78bef8566ef17176f0c",
+        "reviewer": "site-review-_3kvm1VinvsEXlGiFf1f6BMOc6R9IxlKlXHElwO6wPA",
+        "source_sha256": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434",
+        "target_digest": "96ba52b3855a60df5a2889c7c23589da803f0cc5e9de3666ed5f3313f11efcc9"
+      },
       "source": {
         "authors": [
           "Adam Kraus",
@@ -35,7 +59,7 @@
         "revision": "a3b748448147311d27bee78bef8566ef17176f0c",
         "sha256": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96ba52b3855a60df5a2889c7c23589da803f0cc5e9de3666ed5f3313f11efcc9"
     }
   }
