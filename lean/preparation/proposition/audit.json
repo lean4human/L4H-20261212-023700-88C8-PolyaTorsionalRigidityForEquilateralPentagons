@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive radius excludes coincident vertices and the degenerate zero-area reference polygon.",
+      "clause": "regular",
+      "conclusion": "The reference domain is itself an admissible regular pentagon whose area is exactly one.",
+      "definitions": "Five vertices are equally spaced around the complex circle and joined in their cyclic order.",
+      "dependencies": "The source records translation invariance and the fourth-power scaling law, whose unit-modulus case gives rotation invariance.",
+      "hypotheses": "Admissibility includes unit area, equal edge lengths and the bounded simple polygon interior.",
+      "nonvacuity": "A regular pentagon has positive area and dilation by a positive factor sets its area to one.",
+      "quantifiers": "One positive real radius and one regular polygon interior are selected before the universal comparison.",
+      "scope_and_credit": "The reference shape is the one named in the final sentence of Section Three by Kraus and Simanek.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The segment tests exclude zero-length edges, collinear subdivisions, repeated vertices and self-crossing chains.",
+      "clause": "polygon",
+      "conclusion": "The disjointness of nonadjacent edges makes the closed chain simple, and the admissible domain is its bounded interior.",
+      "definitions": "Real segments connect successive vertices, and the frontier is their union, including the closing segment.",
+      "dependencies": "By Jordan separation, the bounded open connected region with precisely this frontier is the polygonal Jordan interior.",
+      "hypotheses": "The vertices are distinct, consecutive triples are noncollinear, and adjacent edges share only their common endpoint.",
+      "nonvacuity": "The regular unit-area pentagon satisfies these conditions, and reflex vertices are allowed for other simple pentagons.",
+      "quantifiers": "For each candidate the finite index runs cyclically over five vertices, with edge conditions for all indicated pairs.",
+      "scope_and_credit": "The polygonal Jordan class follows the preprint introduction and the comparison class stated on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflex angles are allowed under the simplicity checks. The condition on consecutive triples excludes redundant vertices.",
+      "clause": "equilateral-unit-area",
+      "conclusion": "The admissible domains are exactly unit-area equilateral simple pentagon interiors with no convexity restriction.",
+      "definitions": "Complex Euclidean distance measures edge length, and the canonical complex volume measures planar area.",
+      "dependencies": "The frontier of a finite polygon has area zero, so its interior and its closure have the same area.",
+      "hypotheses": "The side-length equality uses the first edge as reference, with positive length supplied by distinct adjacent vertices.",
+      "nonvacuity": "The normalized regular candidate is equilateral and has area one, so the constrained class is inhabited.",
+      "quantifiers": "Every edge index satisfies the same distance equality, and area one applies to each admissible domain.",
+      "scope_and_credit": "Page three specifies all equilateral pentagons of area one and Section Three considers that same class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values of a total Lean function outside the open set, including on the frontier, have no effect on either condition.",
+      "clause": "bergman-class",
+      "conclusion": "The admissible restrictions are the holomorphic square-integrable functions of the paper’s Bergman space.",
+      "definitions": "Complex differentiability on the open region gives holomorphicity, and integrability of the squared norm gives square integrability.",
+      "dependencies": "Openness identifies differentiability within the region with ordinary complex differentiability at its interior points.",
+      "hypotheses": "Only the restriction to the open polygonal interior enters either the analytic conditions or the integral.",
+      "nonvacuity": "The zero function qualifies. Each function on the domain has an extension with arbitrary values outside the domain.",
+      "quantifiers": "The infimum ranges over the subtype of all complex functions that satisfy both domain-local conditions.",
+      "scope_and_credit": "The Bergman space is specified immediately after equation two on page one of the Kraus and Simanek preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All errors are nonnegative, and bounded area and bounded input ensure the objective is finite for the zero function.",
+      "clause": "rigidity",
+      "conclusion": "The real-valued infimum is exactly the squared Bergman-space approximation error defining torsional rigidity in the paper.",
+      "definitions": "The complex star endomorphism conjugates the input, and the squared norm is the absolute square of the resulting difference.",
+      "dependencies": "Equation two identifies the Bergman expression with the variational rigidity in equation one for the source domains.",
+      "hypotheses": "The domain is a bounded simply connected Jordan interior, as required for using the paper’s equation two.",
+      "nonvacuity": "The function subtype contains zero, and square integrability of both terms yields a finite squared error for every admissible choice.",
+      "quantifiers": "For each domain, the infimum is indexed by its whole Bergman space and the integral uses that same domain.",
+      "scope_and_credit": "Kraus and Simanek state the identity on page one and cite the work of Fleeman and Lundberg for it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak order includes equality at the reference and leaves equality for any other competitor unconstrained.",
+      "clause": "upper-bound",
+      "conclusion": "The universal weak inequality puts the comparison rigidity on the left and the attainable regular rigidity on the right.",
+      "definitions": "Both sides evaluate the same exact torsional rigidity using the same Bergman-space definition.",
+      "dependencies": "Congruent unit-area regular pentagons have equal rigidity by the source invariances, so the centered reference represents the class.",
+      "hypotheses": "Both the regular reference and each competing polygon satisfy simplicity, equal side lengths and area one.",
+      "nonvacuity": "The regular region is required to be admissible before the comparison, so the stated upper bound is attained.",
+      "quantifiers": "After choosing one normalized regular interior, Lean quantifies over every vertex list and every admissible comparison region.",
+      "scope_and_credit": "The final sentence of Section Three restates Pólya’s extremal conjecture for the equilateral comparison class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94a0766ec6d95b2baa4580a3c47e68d4eda2db747b09a6293ff418f188aec1c8",
+  "repository": "lean4human/L4H-20261212-023700-88C8-PolyaTorsionalRigidityForEquilateralPentagons",
+  "reviewer_operation": "site-review-_3kvm1VinvsEXlGiFf1f6BMOc6R9IxlKlXHElwO6wPA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the comparison class on page three, the statement spanning the end of page twelve and the start of page thirteen, and equation two on page one with its discussion. The frozen statement and target account for the unit-area regular candidate, the full class of simple equilateral pentagons, and the upper bound for exact torsional rigidity. The weak inequality records maximality and the candidate’s admissibility records attainment. The adjacent-angle grid and the finite-degree numerical estimate supply the preprint’s evidence. The target uses the full comparison class and the exact objective.",
+  "source_digest": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434",
+  "target_id": "proposition"
+}

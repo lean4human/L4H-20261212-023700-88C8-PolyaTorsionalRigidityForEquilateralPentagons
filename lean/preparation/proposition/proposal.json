@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be the interior of a regular pentagon of area one.",
+      "id": "regular",
+      "lean_fragment": "let regularVertices (radius : ℝ) (i : Fin 5) : ℂ :=\n    let angle : ℝ := 2 * Real.pi * (i.val : ℝ) / 5\n    (radius : ℂ) * Complex.exp ((angle : ℂ) * Complex.I)\n  ∃ (radius : ℝ) (regularDomain : Set ℂ),\n    0 < radius ∧ admissible (regularVertices radius) regularDomain",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pentagon is the bounded interior of a simple closed polygonal curve with exactly five sides.",
+      "id": "polygon",
+      "lean_fragment": "let edge (vertices : Fin 5 → ℂ) (i : Fin 5) : Set ℂ :=\n    segment ℝ (vertices i) (vertices (i + 1))\n  let admissible (vertices : Fin 5 → ℂ) (domain : Set ℂ) : Prop :=\n    Function.Injective vertices ∧\n    (∀ i : Fin 5, ¬ Collinear ℝ {vertices i, vertices (i + 1), vertices (i + 2)}) ∧\n    (∀ i : Fin 5, edge vertices i ∩ edge vertices (i + 1) = {vertices (i + 1)}) ∧\n    (∀ i j : Fin 5, i ≠ j → j ≠ i + 1 → i ≠ j + 1 →\n      Disjoint (edge vertices i) (edge vertices j)) ∧\n    (∀ i : Fin 5, dist (vertices i) (vertices (i + 1)) = dist (vertices 0) (vertices 1)) ∧\n    IsOpen domain ∧ IsConnected domain ∧ Bornology.IsBounded domain ∧\n    frontier domain = (⋃ i : Fin 5, edge vertices i) ∧ volume domain = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equilateral means that its five Euclidean side lengths are equal. The comparison includes both convex and nonconvex pentagons.",
+      "id": "equilateral-unit-area",
+      "lean_fragment": "(∀ i : Fin 5, dist (vertices i) (vertices (i + 1)) = dist (vertices 0) (vertices 1)) ∧\n    IsOpen domain ∧ IsConnected domain ∧ Bornology.IsBounded domain ∧\n    frontier domain = (⋃ i : Fin 5, edge vertices i) ∧ volume domain = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A^2(\\Omega)=\\left\\{ f:\\Omega\\to\\mathbb C \\;\\middle|\\; f\\text{ is holomorphic and }\\int_{\\Omega}|f(z)|^2\\,dA(z)<\\infty \\right\\}.$$",
+      "id": "bergman-class",
+      "lean_fragment": "DifferentiableOn ℂ f domain ∧\n        IntegrableOn (fun z => ‖f z‖ ^ 2) domain",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\rho(\\Omega)=\\inf_{f\\in A^2(\\Omega)}\\int_{\\Omega}\\lvert\\overline z-f(z)\\rvert^2\\,dA(z),\\qquad",
+      "id": "rigidity",
+      "lean_fragment": "let torsionalRigidity (domain : Set ℂ) : ℝ :=\n    ⨅ f : {f : ℂ → ℂ // DifferentiableOn ℂ f domain ∧\n        IntegrableOn (fun z => ‖f z‖ ^ 2) domain},\n      ∫ z in domain, ‖(starRingEnd ℂ) z - f.1 z‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that every equilateral pentagon $P$ of area one satisfies\n$$\\rho(P)\\leq \\rho(R).$$",
+      "id": "upper-bound",
+      "lean_fragment": "∃ (radius : ℝ) (regularDomain : Set ℂ),\n    0 < radius ∧ admissible (regularVertices radius) regularDomain ∧\n    ∀ (vertices : Fin 5 → ℂ) (domain : Set ℂ),\n      admissible vertices domain → torsionalRigidity domain ≤ torsionalRigidity regularDomain",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a3b748448147311d27bee78bef8566ef17176f0c",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates the comparison over both convex and nonconvex equilateral pentagons. It requires a unit-area regular pentagon to attain an upper bound for the exact torsional rigidity defined by Bergman-space approximation.",
+      "credit": "Adam Kraus and Brian Simanek explicitly state the equilateral pentagon case and report numerical evidence. Their preprint credits George Pólya with the broader fixed-side-count conjecture and cites Fleeman and Lundberg for the Bergman-space formula.",
+      "motivation": "Torsional rigidity measures the resistance to twisting of a beam with a given cross section. The conjecture asks whether a regular pentagon gives the greatest rigidity among simple pentagons of unit area with equal side lengths.",
+      "statement": "Let $R$ be the interior of a regular pentagon of area one. Prove or disprove that every equilateral pentagon $P$ of area one satisfies\n$$\\rho(P)\\leq \\rho(R).$$",
+      "title": "Pólya’s torsional rigidity conjecture for equilateral pentagons"
+    },
+    "zh": {
+      "contribution": "命题同时比较凸和非凸的等边五边形，要求一个单位面积的正五边形达到上界。所比较的精确扭转刚度由伯格曼空间的逼近误差给出。",
+      "credit": "亚当·克劳斯与布赖恩·西马内克明确陈述等边五边形情形并报告数值证据。预印本将固定边数的一般猜想归功于乔治·波利亚，并为伯格曼空间公式引用弗利曼与伦德伯格的工作。",
+      "motivation": "扭转刚度衡量具有给定横截面的梁抵抗扭转的能力。猜想问的是，在面积为一且五边等长的简单五边形中，正五边形是否具有最大的扭转刚度。",
+      "statement": "设 $R$ 为面积为一的正五边形的内部。证明或否证以下命题。对任意面积为一的等边五边形 $P$，都有\n$$\\rho(P)\\leq \\rho(R).$$",
+      "title": "等边五边形扭转刚度的波利亚猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023700-88C8-PolyaTorsionalRigidityForEquilateralPentagons",
+  "review_scope": {
+    "boundary_cases": "Consecutive collinear vertices and crossing edges are excluded. Reflex angles are compatible with the simple curve and ties in the objective are allowed by the weak inequality.",
+    "correspondence": {
+      "conclusion": "One admissible regular pentagon attains a value at least as large as the torsional rigidity of every admissible competitor.",
+      "correspondence": "The positive radius realizes the stated regular polygon. Cyclic segments, incidence and disjointness describe the five-edge curve, and integrability and complex differentiability recover the functions in the source formula.",
+      "definitions": "The complex polygon interiors have the simple polygonal frontier required for Jordan domains. The objective is the Bergman-space formula for torsional rigidity given by the second numbered equation on page one.",
+      "hypotheses": "The two domains have area one. Competitors have five equal Euclidean edge lengths and a simple closed polygonal frontier. The reference is regular.",
+      "reviewer": "site-review-_3kvm1VinvsEXlGiFf1f6BMOc6R9IxlKlXHElwO6wPA",
+      "scope": "The source quantifies over the equilateral pentagon case of Pólya’s conjecture and includes both convex and nonconvex shapes. The separate finite-degree estimates and the broader fixed-side-count conjecture have their own scopes.",
+      "source_statement": "Page three specifies all equilateral pentagons of unit area and the end of Section Three on page thirteen conjectures that the regular pentagon is the maximizer."
+    },
+    "dependencies": "The correspondence uses Jordan separation, the planar area on the complex numbers, the preprint’s translation and rotation invariances, and the Bergman-space identity that it cites from Fleeman and Lundberg.",
+    "domains": "Each polygon is the bounded open interior of a simple five-edge Jordan curve in the complex plane. The approximation functions are square-integrable holomorphic functions on that interior.",
+    "nonvacuity": "A centered regular pentagon of positive radius has positive area and can be dilated to area one. The approximation class contains the zero function and its squared errors are bounded below by zero.",
+    "preparer": "site-publication-a3b748448147311d27bee78bef8566ef17176f0c",
+    "reviewer": "site-review-_3kvm1VinvsEXlGiFf1f6BMOc6R9IxlKlXHElwO6wPA",
+    "source_sha256": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434",
+    "target_digest": "96ba52b3855a60df5a2889c7c23589da803f0cc5e9de3666ed5f3313f11efcc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Kraus",
+      "Brian Simanek"
+    ],
+    "locator": "First preprint version, page thirteen, last sentence of Section Three, with the comparison class specified on page three and the rigidity formula on page one.",
+    "path": "README.md",
+    "prior_credit": "George Pólya posed the general fixed-side-count conjecture, as credited on page two of the preprint. Adam Kraus and Brian Simanek state the equilateral pentagon case in Section Three and report numerical evidence using a finite-degree approximation.",
+    "revision": "a3b748448147311d27bee78bef8566ef17176f0c",
+    "sha256": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434"
+  },
+  "source_digest": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434",
+  "sources": {
+    "README.md": {
+      "sha256": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set MeasureTheory\n\ndef wishpool_target_prop : Prop :=\n  let edge (vertices : Fin 5 → ℂ) (i : Fin 5) : Set ℂ :=\n    segment ℝ (vertices i) (vertices (i + 1))\n  let admissible (vertices : Fin 5 → ℂ) (domain : Set ℂ) : Prop :=\n    Function.Injective vertices ∧\n    (∀ i : Fin 5, ¬ Collinear ℝ {vertices i, vertices (i + 1), vertices (i + 2)}) ∧\n    (∀ i : Fin 5, edge vertices i ∩ edge vertices (i + 1) = {vertices (i + 1)}) ∧\n    (∀ i j : Fin 5, i ≠ j → j ≠ i + 1 → i ≠ j + 1 →\n      Disjoint (edge vertices i) (edge vertices j)) ∧\n    (∀ i : Fin 5, dist (vertices i) (vertices (i + 1)) = dist (vertices 0) (vertices 1)) ∧\n    IsOpen domain ∧ IsConnected domain ∧ Bornology.IsBounded domain ∧\n    frontier domain = (⋃ i : Fin 5, edge vertices i) ∧ volume domain = 1\n  let torsionalRigidity (domain : Set ℂ) : ℝ :=\n    ⨅ f : {f : ℂ → ℂ // DifferentiableOn ℂ f domain ∧\n        IntegrableOn (fun z => ‖f z‖ ^ 2) domain},\n      ∫ z in domain, ‖(starRingEnd ℂ) z - f.1 z‖ ^ 2\n  let regularVertices (radius : ℝ) (i : Fin 5) : ℂ :=\n    let angle : ℝ := 2 * Real.pi * (i.val : ℝ) / 5\n    (radius : ℂ) * Complex.exp ((angle : ℂ) * Complex.I)\n  ∃ (radius : ℝ) (regularDomain : Set ℂ),\n    0 < radius ∧ admissible (regularVertices radius) regularDomain ∧\n    ∀ (vertices : Fin 5 → ℂ) (domain : Set ℂ),\n      admissible vertices domain → torsionalRigidity domain ≤ torsionalRigidity regularDomain\n",
+    "state": "preparing",
+    "target_digest": "96ba52b3855a60df5a2889c7c23589da803f0cc5e9de3666ed5f3313f11efcc9"
+  },
+  "target_id": "proposition"
+}
