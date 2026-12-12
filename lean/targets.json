@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023700-88C8-PolyaTorsionalRigidityForEquilateralPentagons",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be the interior of a regular pentagon of area one. Prove or disprove that every equilateral pentagon $P$ of area one satisfies\n$$\\rho(P)\\leq \\rho(R).$$",
+          "title": "Pólya’s torsional rigidity conjecture for equilateral pentagons",
+          "value": "This tests the fixed-side-count torsional rigidity conjecture in a class of pentagons whose side lengths agree and whose angles may vary."
+        },
+        "zh": {
+          "statement": "设 $R$ 为面积为一的正五边形的内部。证明或否证以下命题。对任意面积为一的等边五边形 $P$，都有\n$$\\rho(P)\\leq \\rho(R).$$",
+          "title": "等边五边形扭转刚度的波利亚猜想",
+          "value": "本题考察固定边数扭转刚度猜想的一个情形。在这个五边形族中，五条边长度相同，内角可以变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Kraus",
+          "Brian Simanek"
+        ],
+        "locator": "First preprint version, page thirteen, last sentence of Section Three, with the comparison class specified on page three and the rigidity formula on page one.",
+        "path": "README.md",
+        "prior_credit": "George Pólya posed the general fixed-side-count conjecture, as credited on page two of the preprint. Adam Kraus and Brian Simanek state the equilateral pentagon case in Section Three and report numerical evidence using a finite-degree approximation.",
+        "revision": "a3b748448147311d27bee78bef8566ef17176f0c",
+        "sha256": "fe38412f4b8424a620ce7b4524921335ecebde9c32064b609acfa26e6725c434"
+      },
+      "state": "preparing",
+      "target_digest": "96ba52b3855a60df5a2889c7c23589da803f0cc5e9de3666ed5f3313f11efcc9"
+    }
+  }
 }
